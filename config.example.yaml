@@ -1,0 +1,41 @@
+# mproxy - HTTP forward proxy with API key auth
+#
+# Run:
+#   ./mproxy -config config.yaml
+#
+# Client usage (HTTP proxy):
+#   curl --proxy http://localhost:8080 http://example.com
+#   curl --proxy http://localhost:8080 https://example.com
+#
+# Client usage (HTTPS proxy, requires tls config):
+#   curl --proxy https://proxy.example.com:8443 http://example.com
+#   curl --proxy https://proxy.example.com:8443 https://example.com
+#
+# With auth:
+#   curl --proxy http://x:my-secret@localhost:8080 https://example.com
+#
+# API key auth (optional):
+#   If api_keys is set, the password in the proxy URL must match one of them.
+#   Username can be anything (ignored). Format:
+#     http://<any-user>:<api_key>@<host>:<port>
+#   If api_keys is empty or omitted, the proxy runs without authentication.
+#
+# Env overrides:
+#   MPROXY_LISTEN_HTTP, MPROXY_LISTEN_HTTPS, MPROXY_API_KEYS, MPROXY_LOG_LEVEL
+#   MPROXY_TLS_DOMAIN, MPROXY_TLS_EMAIL, MPROXY_TLS_CACHE_DIR
+
+listen_http: ":8080"
+listen_https: ":8443"
+
+# TLS via Let's Encrypt (optional):
+# When domain and email are set, the proxy serves HTTPS with auto-renewed certs.
+# HTTP port is used for ACME challenges only.
+# tls:
+#   domain: "proxy.example.com"
+#   email: "admin@example.com"
+#   cache_dir: "certs"
+
+api_keys:
+  - "my-secret"
+
+log_level: "info"

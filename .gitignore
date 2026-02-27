@@ -1,0 +1,9 @@
+mproxy
+mproxy-*
+config.yaml
+*.pem
+*.key
+*.crt
+/certs/
+.DS_Store
+*.log
